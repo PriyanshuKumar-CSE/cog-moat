@@ -6,7 +6,6 @@ import { WaterStage } from './WaterStage'
 
 export const waterScene: SceneModule = {
   id: 'water',
-  index: 4,
   title: 'WATER',
   subtitle: 'Network balance · NRW detection · Water Ledger',
   Stage: WaterStage,

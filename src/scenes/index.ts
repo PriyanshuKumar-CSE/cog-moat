@@ -1,5 +1,6 @@
 import type { SceneModule } from '../core/sceneTypes'
 import type { SceneId } from '../core/store'
+import { architectureScene } from './architecture'
 import { buildingScene } from './building'
 import { forestScene } from './forest'
 import { loopScene } from './loop'
@@ -17,4 +18,5 @@ export const scenes: Record<SceneId, SceneModule> = {
   forest: forestScene,
   building: buildingScene,
   loop: loopScene,
+  architecture: architectureScene,
 }

@@ -61,6 +61,10 @@ export const facts = {
   pcBoqVerified: fact('Project control: BOQ verified', '₹82 Cr of BOQ verified by Cortex'),
   pcSavings: fact('Project control: savings table', 'What it saves, reference package'),
 
+  // Architecture scene. From the phyOS field guide (repository as of 5 Dec 2026).
+  archBuildStatus: fact('Architecture: build status chips', 'Build status as of December 2026'),
+  archRepo: fact('Architecture: repository line', '9 packages · one repository · 114 decision records'),
+
   // Disclosure
   simulatedBadge: fact('Simulated data badge', 'SIMULATED DATA'),
 } satisfies Record<string, Fact>

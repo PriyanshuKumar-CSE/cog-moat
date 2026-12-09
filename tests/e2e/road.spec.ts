@@ -9,7 +9,7 @@ test('road scene: scan, plan check, verifier chain, human approval, certificate,
   await page.goto('/#orbit')
   await expect(page.getByTestId('orbit-footprint')).toBeVisible()
   await page.waitForTimeout(1200)
-  await page.keyboard.press('2')
+  await page.keyboard.press('3')
   await page.waitForTimeout(1400)
   await page.screenshot({ path: 'tests/e2e/shots/road-transition.png' })
   await expect(page).toHaveURL(/#road$/)

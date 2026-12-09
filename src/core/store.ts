@@ -1,9 +1,13 @@
 import { create } from 'zustand'
 import { facts, type FactId } from '../config/content'
 
-export type SceneId = 'orbit' | 'road' | 'mine' | 'water' | 'forest' | 'building' | 'loop'
+export type SceneId = 'orbit' | 'road' | 'mine' | 'water' | 'forest' | 'building' | 'loop' | 'architecture'
 
-export const sceneOrder: SceneId[] = ['orbit', 'road', 'mine', 'water', 'forest', 'building', 'loop']
+/** Rail and keyboard order. The architecture opens the model; the verticals run on top of it. */
+export const sceneOrder: SceneId[] = ['architecture', 'orbit', 'road', 'mine', 'water', 'forest', 'building', 'loop']
+
+/** Number shown for a scene in the rail and the top bar (1-based). */
+export const sceneNumber = (id: SceneId) => sceneOrder.indexOf(id) + 1
 
 export interface TickerItem {
   id: string
@@ -96,9 +100,9 @@ export const useApp = create<AppState>((set, get) => ({
 }))
 
 function initialScene(): SceneId {
-  if (typeof window === 'undefined') return 'orbit'
+  if (typeof window === 'undefined') return sceneOrder[0]
   const hash = window.location.hash.replace('#', '') as SceneId
-  return sceneOrder.includes(hash) ? hash : 'orbit'
+  return sceneOrder.includes(hash) ? hash : sceneOrder[0]
 }
 
 /** Returns the fact text, or null when the fact is hidden. */

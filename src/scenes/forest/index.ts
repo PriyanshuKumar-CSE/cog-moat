@@ -5,7 +5,6 @@ import { ForestStage } from './ForestStage'
 
 export const forestScene: SceneModule = {
   id: 'forest',
-  index: 5,
   title: 'FOREST',
   subtitle: 'Forest concession · canopy health, fire, encroachment',
   Stage: ForestStage,
