@@ -12,7 +12,7 @@ test('building scene: frame milestone signed, build moves on, rejection repeats,
   await page.goto('/#forest')
   await expect(page.getByTestId('forest-health')).toBeVisible()
   await page.waitForTimeout(1000)
-  await page.keyboard.press('6')
+  await page.keyboard.press('7')
   await expect(page).toHaveURL(/#building$/)
   await page.waitForTimeout(1400)
   await page.screenshot({ path: 'tests/e2e/shots/building-transition.png' })

@@ -5,7 +5,6 @@ import { RoadStage } from './RoadStage'
 
 export const roadScene: SceneModule = {
   id: 'road',
-  index: 2,
   title: 'RURAL ROAD',
   subtitle: 'Scan · Check against plan · Human sign-off · Certificate · Funds',
   Stage: RoadStage,

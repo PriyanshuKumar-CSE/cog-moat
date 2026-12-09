@@ -6,7 +6,6 @@ import './mine.css'
 
 export const mineScene: SceneModule = {
   id: 'mine',
-  index: 3,
   title: 'MINE',
   subtitle: 'Haulage · utilisation · production against plan',
   Stage: MineStage,

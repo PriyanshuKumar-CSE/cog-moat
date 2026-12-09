@@ -1,11 +1,12 @@
 import type { SceneId } from '../core/store'
 
 /**
- * Autoplay demo tour. About 190 s end to end.
+ * Autoplay demo tour. About 235 s end to end.
  * Edit order or seconds here. Manual input pauses the tour; it resumes after
  * `resumeAfterIdleS` seconds without input.
  */
 export const tour: { scene: SceneId; seconds: number }[] = [
+  { scene: 'architecture', seconds: 40 },
   { scene: 'orbit', seconds: 22 },
   { scene: 'loop', seconds: 34 },
   { scene: 'road', seconds: 24 },

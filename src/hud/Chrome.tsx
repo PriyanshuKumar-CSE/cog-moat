@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { facts, type FactId } from '../config/content'
 import { useTour } from '../core/Director'
-import { sceneOrder, useApp, useFact } from '../core/store'
+import { sceneNumber, sceneOrder, useApp, useFact } from '../core/store'
 import { scenes } from '../scenes'
 import { JsonView } from './JsonView'
 import { Panel } from './Panel'
@@ -10,7 +10,8 @@ import { CheckRow } from './widgets'
 const base = import.meta.env.BASE_URL
 
 export function TopBar() {
-  const scene = scenes[useApp((s) => s.scene)]
+  const sceneId = useApp((s) => s.scene)
+  const scene = scenes[sceneId]
   const simulated = useFact('simulatedBadge')
   const autoplay = useApp((s) => s.autoplay)
   const setAutoplay = useApp((s) => s.setAutoplay)
@@ -24,7 +25,7 @@ export function TopBar() {
         <span className="topbar__product">LIVING MODEL</span>
       </div>
       <div className="topbar__scene">
-        <span className="topbar__index">{String(scene.index).padStart(2, '0')}</span>
+        <span className="topbar__index">{String(sceneNumber(sceneId)).padStart(2, '0')}</span>
         <span className="topbar__title">{scene.title}</span>
         <span className="topbar__subtitle">{scene.subtitle}</span>
       </div>
@@ -78,7 +79,7 @@ export function SceneRail() {
               goTo(id)
             }}
           >
-            <span className="rail__index mono">{String(m.index).padStart(2, '0')}</span>
+            <span className="rail__index mono">{String(sceneNumber(id)).padStart(2, '0')}</span>
             <span className="rail__name">{m.title}</span>
             {active && autoplay && <span className="rail__progress" style={{ transform: `scaleX(${progress})` }} />}
           </button>

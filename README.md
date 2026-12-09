@@ -24,7 +24,7 @@ If another project holds 5199, pick a free port: `E2E_PORT=5211 npm run e2e`.
 
 | Key | Action |
 | --- | --- |
-| `1`-`7` | Jump to a scene |
+| `1`-`8` | Jump to a scene |
 | `←` `→` | Previous / next scene |
 | `Space` | Start or stop the autoplay tour |
 | `H` | Hide the HUD |
@@ -37,6 +37,7 @@ Panels can be dragged by their header and collapsed with a double-click.
 ## Editing content
 
 - `src/config/content.ts` holds every name, figure and claim, each with a `visible` flag.
+- `src/config/architecture.ts` holds the copy for the Architecture scene (layers, walkthrough steps, build status).
 - `src/config/tour.ts` holds the autoplay order and timing.
 - `src/config/theme.ts` holds the colours.
 - `src/sim/completionSpecs.ts` holds the completion specs (road and mine follow Cognecto's notes; water, forest and the building milestones are drafts).
@@ -63,6 +64,31 @@ During autoplay the view switches to Project control part way through the Buildi
 Simulated site figures live in `src/scenes/building/control.ts`.
 Figures from Cognecto's live screens (23% productive share, 31h 26m idle, 336 min machine time, ₹82 Cr BOQ verified, 0.02 s per frame, 27 models) and the savings reference table live in `src/config/content.ts`; each is labelled LIVE SITE or ON RECORD and can be hidden from the presenter panel.
 
+## Architecture scene
+
+Scene 01 opens the model (and the autoplay tour) with the technical architecture under every vertical: the phyOS stack, from the devices on the floor to the applications on top.
+The world (cameras, meters, GNSS, phones, inspectors, machines), the adapters at the custody boundary (Photon sees, Boson hears), then the four layers inside phyOS: base layer (L1), Gluon the scheduler (L2), system calls (L3) and Pauli the reference monitor (L4).
+Hadron sits above with the domain vocabularies; each domain word opens its vertical scene.
+Applications reach phyOS only through system calls.
+
+A packet walks the path that is built today, "one byte, camera to lab": enrol, capture, seal, admit, process, grant, extract, verify.
+The grant needs a second person (the human approval card); the maker cannot approve their own.
+Pauli records every decision, permitted or not, in its own hash-chained, Ed25519-signed ledger with five pins; click any record to re-check it.
+The lab re-hashes what it received offline: per-file SHA-256, the manifest digest against Pauli's record, and a flipped-byte check.
+Every second cycle the lab asks for the same road for training; the holdout rule refuses the grant and the export returns 403 unauthorized, still recorded.
+Click a layer (in the panel or in 3D) to pin its detail; "follow walkthrough" hands it back.
+
+Data flow: particles run along every standing path in the stack, colour-coded as facts going up (devices to the log), AI work (scheduler reads through Pauli and writes back), requests coming down and answers going out.
+When a drill breaks a path, its particles pile up red at the point where phyOS stops them.
+
+"What if it breaks?" runs nine failure drills, three beats each, ending in a verdict card with live checks:
+no permission (403, recorded), self-approval (refused), permission service down (503, fails closed, nothing recorded), side door (no such path), fake device (Ed25519 check against the enrolled key fails, log head unchanged), tampered file (offline re-hash names the file), edited history (ledger re-verification names the record), camera goes dark (coverage bounds the figure), and permission revoked mid-run (current batch finishes, next read refused and recorded).
+Drill logic is in `src/scenes/architecture/scenarios.ts`; copy is in `src/config/architecture.ts`.
+
+Copy follows the phyOS field guide (repository as of 5 December 2026) and lives in `src/config/architecture.ts`.
+Build status per layer (built, partly built, designed) is shown by default and can be hidden from the presenter panel, as can the repository line.
+The decision, grant, manifest and verify logic is in `src/scenes/architecture/pauli.ts`, with unit tests in `tests/unit/architecture.test.ts`.
+
 ## Guardrails
 
 - Every action passes a human approval card.
@@ -86,7 +112,7 @@ src/
   holo/       hologram shaders, grid, text, rings, dust
   hud/        panel kit, widgets, approval card, JSON view, chrome
   sim/        RNG, IES records, ledger, completion specs, loop case generator
-  scenes/     one folder per scene: orbit, road, mine, water, forest, building, loop
+  scenes/     one folder per scene: orbit, road, mine, water, forest, building, loop, architecture
   data/geo/   bundled map data, built by scripts/build-geo.mjs
 tests/
   unit/       vitest

@@ -4,8 +4,6 @@ import type { SceneId } from './store'
 
 export interface SceneModule {
   id: SceneId
-  /** Number shown in the scene rail (1-7). */
-  index: number
   title: string
   subtitle: string
   /** 3D content, rendered inside the Canvas. */

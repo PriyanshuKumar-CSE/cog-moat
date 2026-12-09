@@ -5,7 +5,6 @@ import { globeShot } from './orbitStore'
 
 export const orbitScene: SceneModule = {
   id: 'orbit',
-  index: 1,
   title: 'ORBIT',
   subtitle: 'Live deployments',
   Stage: OrbitStage,
